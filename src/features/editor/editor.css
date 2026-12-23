@@ -3,7 +3,7 @@
   align-items: center;
   gap: 6px;
   font-size: 11px;
-  color: #7d8f6b;
+  color: var(--muted-foreground);
   margin-bottom: 18px;
 }
 .editor-heading h1 {
@@ -20,7 +20,7 @@
 }
 .editor-save > span {
   font-size: 10px;
-  color: #8a977b;
+  color: var(--muted-foreground);
 }
 .editor-workbench {
   border: 1px solid #dce3d3;
@@ -48,7 +48,7 @@
   font-size: 11px;
   padding: 10px;
   border-radius: 6px;
-  color: #819171;
+  color: var(--muted-foreground);
 }
 .editor-tools > button[aria-pressed='true'] {
   background: #edf2e7;
@@ -72,7 +72,7 @@
   padding: 10px 16px;
   flex-wrap: wrap;
   font-size: 10px;
-  color: #7c8e6a;
+  color: var(--muted-foreground);
   border-bottom: 1px solid #e1e7d7;
 }
 .editor-view-controls label {
@@ -125,7 +125,7 @@
 }
 .editor-hint {
   font-size: 10px;
-  color: #879777;
+  color: var(--muted-foreground);
   line-height: 1.8;
   margin-top: 12px;
 }
@@ -146,7 +146,7 @@
   padding: 13px 17px;
   border-top: 1px solid #e1e7d7;
   font-size: 8px;
-  color: #96a287;
+  color: var(--muted-foreground);
 }
 .editor-inspector {
   border-left: 1px solid #e1e7d7;
@@ -177,7 +177,7 @@
   flex-direction: column;
   gap: 7px;
   font-size: 9px;
-  color: #819171;
+  color: var(--muted-foreground);
   margin-bottom: 14px;
 }
 .editor-inspector input,
@@ -219,14 +219,14 @@
 }
 .editor-object-list > button > span {
   font-size: 8px;
-  color: #8b9a7b;
+  color: var(--muted-foreground);
   white-space: nowrap;
 }
 .editor-warning {
   border: 1px solid #ead6bb;
   border-radius: 9px;
   background: #fcf3e7;
-  color: #8b6538;
+  color: var(--warning-foreground);
   padding: 17px;
   margin-bottom: 20px;
   font-size: 12px;
@@ -253,7 +253,7 @@
   font-size: 9px;
 }
 .editor-inspector fieldset:disabled {
-  opacity: 0.6;
+  color: var(--muted-foreground);
 }
 @media (max-width: 1100px) {
   .editor-body {
@@ -367,7 +367,7 @@
 }
 .furniture-catalog-header p {
   font-size: 10px;
-  color: #8a987b;
+  color: var(--muted-foreground);
   margin-top: 6px;
 }
 .furniture-catalog-filters {
@@ -383,19 +383,19 @@
   border-radius: 6px;
   background: white;
   padding: 8px;
-  color: #92a181;
+  color: var(--muted-foreground);
 }
 .furniture-catalog-filters input {
   width: 125px;
   font-size: 11px;
   outline: none;
-  color: #5a704b;
+  color: var(--muted-foreground);
   background: transparent;
   min-width: 0;
 }
 .furniture-catalog-filters select {
   font-size: 10px;
-  color: #6d825b;
+  color: var(--muted-foreground);
   background: white;
   border: 0;
   min-width: 85px;
@@ -437,13 +437,13 @@
 }
 .furniture-category-label {
   font-size: 7px;
-  color: #97a187;
+  color: var(--muted-foreground);
   letter-spacing: 1px;
   text-transform: uppercase;
 }
 .furniture-catalog-card p {
   font-size: 8px;
-  color: #8e9b7e;
+  color: var(--muted-foreground);
   margin: 6px 0 12px;
 }
 .furniture-catalog-card button {
@@ -460,18 +460,18 @@
   position: absolute;
   right: 7px;
   top: 5px;
-  color: #b2bca4;
+  color: var(--muted-foreground);
 }
 .furniture-catalog-note {
   font-size: 8px;
-  color: #9ba68b;
+  color: var(--muted-foreground);
   margin-top: 3px;
   line-height: 1.8;
 }
 .furniture-empty {
   font-size: 12px;
   padding: 22px;
-  color: #849772;
+  color: var(--muted-foreground);
   text-align: center;
 }
 .furniture-properties .furniture-property-actions {
@@ -576,11 +576,11 @@
   font-weight: 600;
 }
 .conflict-panel h2 svg {
-  color: #8d9e76;
+  color: var(--muted-foreground);
 }
 .conflict-panel-header p {
   font-size: 10px;
-  color: #8a9879;
+  color: var(--muted-foreground);
   margin-top: 8px;
   line-height: 1.8;
 }
@@ -591,7 +591,7 @@
 }
 .conflict-settings label {
   font-size: 9px;
-  color: #879675;
+  color: var(--muted-foreground);
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -601,7 +601,7 @@
   font: inherit;
   font-size: 10px;
   padding: 8px 10px;
-  color: #5d724e;
+  color: var(--muted-foreground);
   background: white;
   border: 1px solid #dce4d0;
   border-radius: 5px;
@@ -615,7 +615,7 @@
   padding-top: 16px;
   border-top: 1px solid #e4eadb;
   font-size: 8px;
-  color: #8c997d;
+  color: var(--muted-foreground);
 }
 .conflict-list-heading > span {
   display: flex;
@@ -667,14 +667,14 @@
   font-size: 8px;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: #a27d44;
+  color: var(--warning-foreground);
 }
 .conflict-item.error .conflict-kind {
-  color: #ad6a53;
+  color: var(--warning-foreground);
 }
 .conflict-item p {
   font-size: 11px;
-  color: #6f6954;
+  color: var(--muted-foreground);
   line-height: 1.8;
   overflow-wrap: anywhere;
   margin-top: 7px;
@@ -683,12 +683,12 @@
   display: block;
   font-size: 10px;
   line-height: 1.9;
-  color: #a08d6e;
+  color: var(--warning-foreground);
   margin-top: 6px;
   overflow-wrap: anywhere;
 }
 .conflict-item.error .conflict-action {
-  color: #a58b79;
+  color: var(--warning-foreground);
 }
 .conflict-focus {
   display: flex;
@@ -706,24 +706,24 @@
   border: 1px solid #e4d9c4;
   border-radius: 4px;
   font-size: 9px;
-  color: #897652;
+  color: var(--warning-foreground);
   background: #fffaf2;
 }
 .conflict-item.error .conflict-focus button {
   border-color: #e6cebf;
-  color: #9a6e54;
+  color: var(--error-foreground);
   background: #fff9f4;
 }
 .conflict-note {
   font-size: 9px;
   line-height: 1.9;
-  color: #99a388;
+  color: var(--muted-foreground);
   margin-top: 16px;
   max-width: 850px;
 }
 .conflict-show-more {
   font-size: 10px;
-  color: #74845c;
+  color: var(--muted-foreground);
   padding: 12px 0 0;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -756,7 +756,7 @@
 }
 
 .canvas-conflict-link {
-  color: #ad6d48;
+  color: var(--warning-foreground);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -789,11 +789,11 @@
   font-weight: 600;
 }
 .walking-heading h2 svg {
-  color: #7f9670;
+  color: var(--muted-foreground);
 }
 .walking-heading p {
   font-size: 11px;
-  color: #8c9a7d;
+  color: var(--muted-foreground);
   margin-top: 8px;
   line-height: 1.8;
 }
@@ -810,7 +810,7 @@
   flex-direction: column;
   gap: 7px;
   font-size: 9px;
-  color: #819271;
+  color: var(--muted-foreground);
 }
 .walking-controls select,
 .walking-display-controls select,
@@ -838,7 +838,7 @@
   flex-wrap: wrap;
   margin-top: 17px;
   font-size: 10px;
-  color: #7c8d6c;
+  color: var(--muted-foreground);
 }
 .walking-display-controls > label {
   display: flex;
@@ -860,7 +860,7 @@
   border-block: 1px solid #e4eadc;
   padding: 12px 0;
   font-size: 10px;
-  color: #7e916d;
+  color: var(--muted-foreground);
 }
 .walking-coordinate-details summary {
   cursor: pointer;
@@ -878,13 +878,13 @@
 }
 .walking-status {
   font-size: 10px;
-  color: #809372;
+  color: var(--muted-foreground);
   margin-top: 18px;
 }
 .walking-error {
   font-size: 11px;
   line-height: 1.8;
-  color: #a17446;
+  color: var(--warning-foreground);
   padding: 12px 15px;
   background: #fbf4e8;
   border: 1px solid #eadbc3;
@@ -906,7 +906,7 @@
 .walking-metrics span {
   display: block;
   font-size: 9px;
-  color: #899b78;
+  color: var(--muted-foreground);
   line-height: 1.7;
 }
 .walking-metrics strong {
@@ -924,7 +924,7 @@
   flex-wrap: wrap;
   margin-top: 18px;
   font-size: 9px;
-  color: #819371;
+  color: var(--muted-foreground);
 }
 .walking-legend span {
   display: flex;
@@ -949,18 +949,18 @@
 .walking-footnote {
   font-size: 9px;
   line-height: 1.9;
-  color: #95a187;
+  color: var(--muted-foreground);
   margin-top: 14px;
   max-width: 1000px;
 }
 .walking-route-message {
   font-size: 11px;
-  color: #a07e50;
+  color: var(--warning-foreground);
   line-height: 1.8;
   margin-top: 16px;
 }
 .walking-route-message.found {
-  color: #4f8072;
+  color: var(--success-foreground);
 }
 .walking-findings {
   display: grid;
@@ -971,12 +971,12 @@
 .walking-findings h3 {
   font-size: 12px;
   font-weight: 600;
-  color: #718662;
+  color: var(--muted-foreground);
   margin-bottom: 10px;
 }
 .walking-findings > div > p {
   font-size: 10px;
-  color: #97a188;
+  color: var(--muted-foreground);
   line-height: 1.8;
 }
 .walking-findings ul {
@@ -1001,16 +1001,16 @@
 .walking-findings strong {
   font-size: 10px;
   font-weight: 500;
-  color: #84936f;
+  color: var(--muted-foreground);
 }
 .walking-findings li p {
   font-size: 9px;
-  color: #a3ac94;
+  color: var(--muted-foreground);
   line-height: 1.8;
   margin-top: 6px;
 }
 .walking-findings button {
-  color: #97a77f;
+  color: var(--muted-foreground);
   padding: 6px;
 }
 .tool-walk-start,
@@ -1107,5 +1107,11 @@
 .viewer-loading {
   padding: 50px;
   text-align: center;
-  color: #879b72;
+  color: var(--muted-foreground);
+}
+
+.editor-tools > button:not(:disabled):hover,
+.editor-object-list > button:not(:disabled):hover,
+.editor-view-switch button:not(:disabled):hover {
+  background: var(--muted);
 }

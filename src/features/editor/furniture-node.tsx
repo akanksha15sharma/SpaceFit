@@ -364,7 +364,7 @@ export function FurnitureNode({
             width={220 * pixel}
             align="center"
             fontSize={10 * pixel}
-            fill="#886936"
+            fill="#79562f"
             text={`${item.name} · ${formatLength(w, unit)} × ${formatLength(d, unit)}`}
             listening={false}
           />

@@ -1,0 +1,48 @@
+/* Unlayered component rules keep page/anchor resets from overriding variant contrast. */
+[data-slot='button'][data-variant='default'] {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+[data-slot='button'][data-variant='default']:not(:disabled):not(
+    [aria-disabled='true']
+  ):hover {
+  background-color: var(--primary-hover);
+  color: var(--primary-foreground);
+}
+[data-slot='button'][data-variant='default']:not(:disabled):not(
+    [aria-disabled='true']
+  ):active {
+  background-color: var(--primary-active);
+  color: var(--primary-foreground);
+}
+[data-slot='button'][data-variant='outline'],
+[data-slot='button'][data-variant='ghost'] {
+  color: var(--foreground);
+}
+[data-slot='button'][data-variant='outline']:not(:disabled):not(
+    [aria-disabled='true']
+  ):hover,
+[data-slot='button'][data-variant='ghost']:not(:disabled):not(
+    [aria-disabled='true']
+  ):hover {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+[data-slot='button']:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+[data-slot='button']:is(:disabled, [aria-disabled='true']) {
+  color: var(--muted-foreground);
+  background-color: var(--muted);
+  border-color: #c3cbbb;
+  opacity: 1;
+  cursor: not-allowed;
+}
+[data-slot='button'][data-variant='default']:is(
+    :disabled,
+    [aria-disabled='true']
+  ) {
+  background-color: var(--primary-disabled);
+  color: var(--primary-foreground);
+}

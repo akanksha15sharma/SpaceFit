@@ -535,7 +535,7 @@ export function PlanCanvas({
                     y={-22 * pixel}
                     text={`${opening.kind === 'door' ? 'D' : 'W'} ${formatLength(opening.widthM, unit)}`}
                     fontSize={10 * pixel}
-                    fill={color}
+                    fill={opening.kind === 'window' ? '#35675b' : '#79562f'}
                     listening={false}
                   />
                 </Group>
@@ -559,7 +559,7 @@ export function PlanCanvas({
               align="center"
               text={formatLength(room.widthM, unit)}
               fontSize={12 * pixel}
-              fill="#6d805f"
+              fill="#52634b"
               listening={false}
             />
             <Text
@@ -568,7 +568,7 @@ export function PlanCanvas({
               text={formatLength(room.lengthM, unit)}
               fontSize={12 * pixel}
               rotation={90}
-              fill="#6d805f"
+              fill="#52634b"
               listening={false}
             />
             {selectedWall && (
@@ -580,7 +580,7 @@ export function PlanCanvas({
                   unit,
                 )}
                 fontSize={11 * pixel}
-                fill="#5f744c"
+                fill="#52634b"
                 listening={false}
               />
             )}

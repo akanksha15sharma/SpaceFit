@@ -1,11 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap');
 @import 'tailwindcss';
+@import './components/ui/button.css';
 :root {
   --background: #f8f9f6;
   --foreground: #26362f;
   --card: #fff;
   --primary: #2e5847;
   --primary-foreground: #fff;
+  --primary-hover: #254d40;
+  --primary-active: #213f32;
+  --primary-disabled: #657967;
+  --muted-foreground: #52634b;
+  --warning-foreground: #79562f;
+  --error-foreground: #8c4c32;
+  --success-foreground: #35675b;
   --muted: #eef1eb;
   --border: #e4e8e1;
   --ring: #47745f;
@@ -17,6 +25,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
   --font-sans: 'DM Sans', sans-serif;
@@ -34,6 +43,8 @@ body {
 }
 a {
   text-decoration: none;
+}
+a:where(:not([data-slot='button'])) {
   color: inherit;
 }
 button,
@@ -104,7 +115,7 @@ svg {
 .nav-label {
   font-size: 10px;
   letter-spacing: 1.8px;
-  color: #939b93;
+  color: var(--muted-foreground);
   margin: 0 14px 15px;
   font-weight: 600;
 }
@@ -113,7 +124,7 @@ svg {
   align-items: center;
   gap: 12px;
   padding: 13px 14px;
-  color: #747e75;
+  color: var(--muted-foreground);
   font-size: 13px;
   border-radius: 8px;
   margin-bottom: 6px;
@@ -136,7 +147,7 @@ svg {
   background: #f5f6ef;
   border: 1px solid #e9ecdf;
   border-radius: 11px;
-  color: #6f805c;
+  color: var(--muted-foreground);
 }
 .studio-note h3 {
   font-size: 16px;
@@ -148,7 +159,7 @@ svg {
 .studio-note p {
   font-size: 11px;
   line-height: 1.8;
-  color: #87917d;
+  color: var(--muted-foreground);
   margin: 9px 0 17px;
 }
 .studio-note a {
@@ -171,7 +182,7 @@ svg {
   width: 36px;
   height: 36px;
   background: #ece8db;
-  color: #6d6c54;
+  color: var(--muted-foreground);
   border: 3px solid #fff;
   outline: 1px solid #e6e6db;
   border-radius: 50%;
@@ -192,7 +203,7 @@ svg {
 }
 .profile span:not(.online-dot) {
   font-size: 10px;
-  color: #99a097;
+  color: var(--muted-foreground);
   display: block;
   margin-top: 3px;
 }
@@ -225,14 +236,14 @@ svg {
   align-items: center;
   gap: 16px;
   font-size: 12px;
-  color: #8c948b;
+  color: var(--muted-foreground);
 }
 .breadcrumb strong {
   font-weight: 500;
   color: #475347;
 }
 .crumb-divider {
-  color: #c3c8bd;
+  color: var(--muted-foreground);
 }
 .topbar-right {
   display: flex;
@@ -241,7 +252,7 @@ svg {
 }
 .local-label {
   font-size: 10px;
-  color: #7d887a;
+  color: var(--muted-foreground);
   display: flex;
   align-items: center;
   gap: 7px;
@@ -263,7 +274,7 @@ main {
   font-size: 9px;
   letter-spacing: 2px;
   font-weight: 650;
-  color: #8e987f;
+  color: var(--muted-foreground);
   margin-bottom: 11px;
 }
 h1 {
@@ -274,7 +285,7 @@ h1 {
 }
 .page-heading p {
   font-size: 12px;
-  color: #8a9286;
+  color: var(--muted-foreground);
   margin-top: 9px;
 }
 .date-chip {
@@ -282,7 +293,7 @@ h1 {
   gap: 7px;
   align-items: center;
   font-size: 10px;
-  color: #849078;
+  color: var(--muted-foreground);
   padding: 9px 12px;
   border: 1px solid #e4e8dc;
   border-radius: 6px;
@@ -305,7 +316,7 @@ h1 {
   font-size: 8px;
   letter-spacing: 1.8px;
   font-weight: 650;
-  color: #748368;
+  color: var(--muted-foreground);
   display: flex;
   align-items: center;
   gap: 7px;
@@ -325,7 +336,7 @@ h1 {
 }
 .hero p {
   font-size: 12px;
-  color: #7a8672;
+  color: var(--muted-foreground);
   max-width: 285px;
   line-height: 1.9;
 }
@@ -337,7 +348,7 @@ h1 {
 .hero-footnote {
   display: block;
   font-size: 9px;
-  color: #939d87;
+  color: var(--muted-foreground);
   margin-top: 13px;
 }
 .hero-visual {
@@ -363,7 +374,7 @@ h1 {
   align-items: center;
   gap: 10px;
   color: #fff;
-  background: #ffffff24;
+  background: #26362fe6;
   border: 1px solid #ffffff45;
   backdrop-filter: blur(12px);
   border-radius: 9px;
@@ -420,7 +431,7 @@ h1 {
   place-items: center;
   flex-shrink: 0;
   background: #edf0e6;
-  color: #7c8a6b;
+  color: var(--muted-foreground);
   border-radius: 10px;
   width: 42px;
   height: 42px;
@@ -432,12 +443,12 @@ h1 {
 }
 .steps p {
   font-size: 9px;
-  color: #8e9787;
+  color: var(--muted-foreground);
 }
 .step-number {
   font-size: 10px;
   margin-left: auto;
-  color: #b6bea9;
+  color: var(--muted-foreground);
   align-self: flex-start;
   padding-top: 4px;
 }
@@ -457,16 +468,16 @@ h1 {
   letter-spacing: -0.6px;
 }
 .section-heading h2 > span {
-  color: #9aab83;
+  color: var(--muted-foreground);
 }
 .section-heading p {
   font-size: 11px;
-  color: #939a8c;
+  color: var(--muted-foreground);
   margin-top: 7px;
 }
 .section-heading a {
   font-size: 10px;
-  color: #71805f;
+  color: var(--muted-foreground);
   padding-right: 0;
 }
 .room-grid {
@@ -499,7 +510,7 @@ h1 {
   padding: 5px 7px;
   font-size: 7px;
   letter-spacing: 1px;
-  color: #67745b;
+  color: var(--muted-foreground);
 }
 .image-action {
   position: absolute;
@@ -511,7 +522,7 @@ h1 {
   place-items: center;
   border-radius: 50%;
   background: #ffffffeb;
-  color: #5d6a54;
+  color: var(--muted-foreground);
   transition: transform 0.2s;
 }
 .image-action:hover {
@@ -522,11 +533,11 @@ h1 {
 }
 .room-type {
   font-size: 9px;
-  color: #919b89;
+  color: var(--muted-foreground);
 }
 .room-type > span {
   margin: 0 6px;
-  color: #b8c0ae;
+  color: var(--muted-foreground);
 }
 .room-body h3 {
   font-size: 14px;
@@ -540,7 +551,7 @@ h1 {
   gap: 5px;
   margin-top: 17px;
   font-size: 8px;
-  color: #919a87;
+  color: var(--muted-foreground);
 }
 .room-meta > span:first-child {
   background: #f3f5ee;
@@ -565,7 +576,7 @@ h1 {
   padding: 20px;
 }
 .note-icon {
-  color: #929f80;
+  color: var(--muted-foreground);
 }
 .bottom-note h3 {
   font-size: 11px;
@@ -574,12 +585,12 @@ h1 {
 }
 .bottom-note p {
   font-size: 10px;
-  color: #8d9781;
+  color: var(--muted-foreground);
   line-height: 1.7;
 }
 .bottom-note > a {
   margin-left: auto;
-  color: #93a182;
+  color: var(--muted-foreground);
   padding: 8px;
 }
 footer {
@@ -587,14 +598,14 @@ footer {
   align-items: center;
   justify-content: space-between;
   font-size: 9px;
-  color: #9ca490;
+  color: var(--muted-foreground);
   padding: 18px 42px 25px;
   max-width: 1500px;
   margin: auto;
 }
 .footer-dot {
   padding: 0 8px;
-  color: #b6beab;
+  color: var(--muted-foreground);
 }
 .mobile-menu,
 .mobile-close {
@@ -611,7 +622,7 @@ footer {
 }
 .empty-icon {
   background: #eef2e7;
-  color: #79916a;
+  color: var(--muted-foreground);
   width: 70px;
   height: 70px;
   margin: 0 auto 25px;
@@ -624,7 +635,7 @@ footer {
   letter-spacing: -0.7px;
 }
 .empty-state p {
-  color: #85907c;
+  color: var(--muted-foreground);
   line-height: 1.9;
   max-width: 440px;
   margin: 17px auto 25px;
@@ -655,7 +666,7 @@ footer {
 .setting-row p,
 .preview-note {
   font-size: 12px;
-  color: #78866f;
+  color: var(--muted-foreground);
   line-height: 1.8;
   margin-top: 10px;
 }
@@ -666,7 +677,7 @@ footer {
 }
 .guide p {
   line-height: 1.9;
-  color: #78866f;
+  color: var(--muted-foreground);
   margin-bottom: 27px;
 }
 .guide h2 {
@@ -1008,4 +1019,18 @@ select {
   background: var(--primary);
   color: white;
   font-size: 0.8rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+/* Native editor controls use the same readable, opaque disabled treatment. */
+button:disabled:not([data-slot='button']),
+input:disabled,
+select:disabled {
+  color: var(--muted-foreground);
+  background-color: var(--muted);
+  opacity: 1;
 }

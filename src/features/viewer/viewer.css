@@ -17,12 +17,12 @@
   gap: 7px;
   letter-spacing: 1.5px;
   font-size: 8px;
-  color: #8b9a78;
+  color: var(--muted-foreground);
   font-weight: 600;
 }
 .viewer-controls p {
   font-size: 11px;
-  color: #6a8059;
+  color: var(--muted-foreground);
   margin-top: 9px;
 }
 .viewer-control-fields {
@@ -32,7 +32,7 @@
 }
 .viewer-control-fields label {
   font-size: 8px;
-  color: #8c9b7e;
+  color: var(--muted-foreground);
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -43,7 +43,7 @@
   padding: 7px 9px;
   border: 1px solid #dce4d1;
   border-radius: 5px;
-  color: #62794f;
+  color: var(--muted-foreground);
   background: #fff;
 }
 .viewer-camera-controls {
@@ -60,14 +60,14 @@
 }
 .viewer-camera-controls button[aria-pressed='true'] {
   background: #e6eddf;
-  color: #537043;
+  color: var(--muted-foreground);
 }
 .viewer-camera-controls > label {
   display: flex;
   align-items: center;
   gap: 7px;
   font-size: 8px;
-  color: #879774;
+  color: var(--muted-foreground);
   margin-left: auto;
 }
 .viewer-camera-controls input {
@@ -86,7 +86,7 @@
 .viewer-help {
   font-size: 9px;
   line-height: 1.9;
-  color: #839571;
+  color: var(--muted-foreground);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -103,7 +103,7 @@
 .viewer-note {
   font-size: 9px;
   line-height: 1.9;
-  color: #9aa68b;
+  color: var(--muted-foreground);
   padding: 0 19px 18px;
 }
 .viewer-fallback {
@@ -118,7 +118,7 @@
   background: #f2f4ec;
 }
 .viewer-fallback > svg {
-  color: #99a77f;
+  color: var(--muted-foreground);
   margin-bottom: 22px;
 }
 .viewer-fallback h3 {
@@ -129,7 +129,7 @@
 .viewer-fallback p {
   font-size: 12px;
   line-height: 1.9;
-  color: #8b987d;
+  color: var(--muted-foreground);
   max-width: 400px;
   margin: 16px auto 22px;
 }
@@ -141,7 +141,7 @@
 }
 .viewer-loading {
   font-size: 12px;
-  color: #91a07e;
+  color: var(--muted-foreground);
   padding: 70px 25px;
   text-align: center;
 }
@@ -160,7 +160,7 @@
   align-items: center;
   padding: 7px 10px;
   border-radius: 4px;
-  color: #8c9b7c;
+  color: var(--muted-foreground);
 }
 .editor-view-switch button[aria-pressed='true'] {
   color: #49673c;
@@ -168,7 +168,7 @@
 }
 .editor-3d-hint {
   font-size: 10px;
-  color: #96a185;
+  color: var(--muted-foreground);
   padding: 12px 15px;
 }
 .editor-view-switch svg {

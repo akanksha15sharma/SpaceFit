@@ -56,7 +56,7 @@
   margin: 0.5rem 0;
 }
 .library-piece > span {
-  color: #586c4b;
+  color: var(--muted-foreground);
   font-size: 0.75rem;
 }
 .library-piece p {

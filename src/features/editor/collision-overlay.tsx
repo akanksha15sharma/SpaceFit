@@ -62,7 +62,7 @@ export function CollisionOverlay({
               align="center"
               text={formatLength(conflict.gapM ?? 0, unit)}
               fontSize={9 * pixel}
-              fill="#9c773a"
+              fill="#79562f"
               listening={false}
             />
           );
