@@ -1,3 +1,7 @@
+import { RoomPlanThumbnail } from '@/components/room-plan-thumbnail';
+import { useEffect } from 'react';
+import { useProjectStore } from '@/features/projects/project-store';
+import { Reveal } from '@/components/reveal';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -12,6 +16,11 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { templates } from '@/features/projects/model';
+const templatePhotos: Record<string, string> = {
+  living: 'photo-1600210492486-724fe5c67fb0',
+  bedroom: 'photo-1611892440504-42a792e24d32',
+  office: 'photo-1497366811353-6870744d04b2',
+};
 export function RoomTemplates() {
   return (
     <div className="room-grid">
@@ -19,7 +28,18 @@ export function RoomTemplates() {
         .filter(([key]) => key !== 'custom')
         .map(([key, template]) => (
           <article className="room-card template-card" key={key}>
-            <div className="template-footprint" aria-hidden="true">
+            <div
+              className={`template-footprint template-${key}`}
+              aria-hidden="true"
+            >
+              <img
+                src={`https://images.unsplash.com/${templatePhotos[key]}?auto=format&fit=crop&w=900&q=85`}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width={900}
+                height={600}
+              />
               <svg viewBox="0 0 180 120">
                 <rect
                   x="30"
@@ -51,6 +71,26 @@ export function RoomTemplates() {
   );
 }
 export function Overview() {
+  const { projects, status, error, load } = useProjectStore();
+  useEffect(() => {
+    if (status === 'idle') void load();
+  }, [status, load]);
+  const allRooms = projects.flatMap((project) => project.rooms);
+  const stats = [
+    { label: 'Your projects', value: projects.length },
+    { label: 'Rooms to reimagine', value: allRooms.length },
+    {
+      label: 'Pieces placed',
+      value: allRooms.reduce(
+        (total, room) => total + (room.layout?.furniture?.length ?? 0),
+        0,
+      ),
+    },
+    {
+      label: 'Planned floor area',
+      value: `${allRooms.reduce((total, room) => total + room.widthM * room.lengthM, 0).toFixed(1)} m²`,
+    },
+  ];
   return (
     <>
       <section className="page-heading">
@@ -65,6 +105,15 @@ export function Overview() {
           <Compass size={15} /> Your space, reimagined
         </span>
       </section>
+      <div className="workspace-stats" aria-label="Workspace overview">
+        {stats.map((stat) => (
+          <article key={stat.label}>
+            <span>{stat.label}</span>
+            <strong>{status === 'ready' ? stat.value : '—'}</strong>
+            <span className="stat-detail">Your saved workspace</span>
+          </article>
+        ))}
+      </div>
       <section className="hero">
         <div className="hero-copy">
           <span className="hero-kicker">
@@ -105,6 +154,82 @@ export function Overview() {
           <div className="visual-index">01 / THE CONSIDERED HOME</div>
         </div>
       </section>
+      <Reveal className="recent-spaces">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">PICK UP WHERE YOU LEFT OFF</span>
+            <h2>Your recent spaces</h2>
+          </div>
+          <Link to="/projects" className="quiet-link">
+            All projects <ArrowRight size={16} />
+          </Link>
+        </div>
+        {status === 'error' ? (
+          <div className="workspace-empty" role="alert">
+            <div>
+              <h3>Your workspace could not load.</h3>
+              <p>{error}</p>
+            </div>
+            <Button variant="outline" onClick={() => void load()}>
+              Retry workspace
+            </Button>
+          </div>
+        ) : status !== 'ready' ? (
+          <div className="workspace-empty" role="status">
+            Opening your saved spaces…
+          </div>
+        ) : projects.length > 0 ? (
+          <div className="recent-project-grid">
+            {projects.slice(0, 3).map((project) => {
+              const first = project.rooms[0];
+              return (
+                <Link
+                  className="recent-project-card"
+                  key={project.id}
+                  to={
+                    first
+                      ? `/projects/${project.id}/rooms/${first.id}/edit`
+                      : '/projects'
+                  }
+                >
+                  <div className="recent-project-art" aria-hidden="true">
+                    {first ? <RoomPlanThumbnail room={first} /> : <Layers3 />}
+                    <span>
+                      {project.rooms.length}{' '}
+                      {project.rooms.length === 1 ? 'room' : 'rooms'}
+                    </span>
+                  </div>
+                  <div>
+                    <h3>{project.name}</h3>
+                    <p>{first?.name ?? 'Ready for a new room'}</p>
+                    <span>
+                      Continue planning <ArrowUpRight size={16} />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="workspace-empty">
+            <span className="empty-icon">
+              <Layers3 />
+            </span>
+            <div>
+              <h3>A fresh canvas is waiting.</h3>
+              <p>
+                Create your first room and make a little more space for
+                possibility.
+              </p>
+            </div>
+            <Button asChild>
+              <Link to="/projects">
+                Start a project <ArrowUpRight />
+              </Link>
+            </Button>
+          </div>
+        )}
+      </Reveal>
       <section className="steps" aria-label="The planning journey">
         <div>
           <span className="step-icon">

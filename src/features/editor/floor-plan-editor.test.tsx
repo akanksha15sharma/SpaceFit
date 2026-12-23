@@ -306,3 +306,31 @@ describe('floor plan inspector', () => {
     );
   });
 });
+
+it('collapses panels without losing inspector drafts, filters or adding document history', async () => {
+  const user = userEvent.setup();
+  openEditor();
+  await screen.findByRole('heading', { name: 'Studio' });
+  const width = screen.getByLabelText('Width (m)');
+  await user.clear(width);
+  await user.type(width, '7.5');
+  await user.selectOptions(
+    screen.getByLabelText('Furniture category'),
+    'Office',
+  );
+  await user.click(screen.getByRole('button', { name: 'Properties' }));
+  expect(width).not.toBeVisible();
+  await user.click(screen.getByRole('button', { name: 'Properties' }));
+  expect(screen.getByLabelText('Width (m)')).toHaveValue(7.5);
+  await user.click(screen.getByRole('button', { name: 'Furniture' }));
+  expect(screen.getByRole('button', { name: 'Furniture' })).toHaveAttribute(
+    'aria-expanded',
+    'false',
+  );
+  await user.click(screen.getByRole('button', { name: 'Furniture' }));
+  expect(screen.getByLabelText('Furniture category')).toHaveValue('Office');
+  expect(screen.getByRole('button', { name: 'Undo' })).toBeDisabled();
+  expect(
+    screen.getByRole('button', { name: 'Save floor plan' }),
+  ).toBeDisabled();
+});

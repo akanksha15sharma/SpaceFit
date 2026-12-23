@@ -82,7 +82,7 @@ export function zoomAt(
   nextScale: number,
 ): Viewport {
   const world = screenToWorld(pointer, view);
-  const scale = Math.max(2, Math.min(1200, nextScale));
+  const scale = Math.max(0.1, Math.min(1200, nextScale));
   return {
     x: pointer.x - world.x * scale,
     y: pointer.y - world.y * scale,
@@ -95,7 +95,7 @@ export function fitView(
   height: number,
 ): Viewport {
   const scale = Math.max(
-    2,
+    0.1,
     Math.min(
       1200,
       Math.min((width - 100) / room.widthM, (height - 100) / room.lengthM),

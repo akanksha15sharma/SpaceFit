@@ -1,3 +1,4 @@
+import { editorCanvasSize } from '@/lib/editor-viewport';
 import { WalkingOverlay, type WalkingHeatmap } from './walking-overlay';
 import type { WalkingResult } from '@/lib/walking/types';
 import type { Conflict } from '@/lib/collision/engine';
@@ -99,20 +100,32 @@ export function PlanCanvas({
 }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const stage = useRef<Konva.Stage>(null);
-  const [size, setSize] = useState({ width: 800, height: 540 });
+  const [size, setSize] = useState({ width: 800, height: 700 });
   const [start, setStart] = useState<Point | null>(null);
   const [dropActive, setDropActive] = useState(false);
   useEffect(() => {
     const element = container.current;
     if (!element) return;
-    const observer = new ResizeObserver((entries) => {
-      const width = Math.max(240, entries[0]?.contentRect.width ?? 800);
-      const next = { width, height: Math.min(600, Math.max(400, width * 0.7)) };
-      setSize(next);
+    const measure = () => {
+      const next = editorCanvasSize(
+        element.getBoundingClientRect().width || 800,
+        window.innerHeight,
+      );
+      setSize((previous) =>
+        previous.width === next.width && previous.height === next.height
+          ? previous
+          : next,
+      );
       onSize(next);
-    });
+    };
+    const observer = new ResizeObserver(measure);
     observer.observe(element);
-    return () => observer.disconnect();
+    window.addEventListener('resize', measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
   }, [onSize]);
   const levels = useMemo(() => {
     const result = new Map<string, Conflict['severity']>();
@@ -336,6 +349,10 @@ export function PlanCanvas({
               width={room.widthM}
               height={room.lengthM}
               fill="#f5f2e9"
+              shadowColor="#36503a"
+              shadowBlur={22 * pixel}
+              shadowOpacity={0.12}
+              shadowOffsetY={6 * pixel}
               listening={false}
             />
             {grid}

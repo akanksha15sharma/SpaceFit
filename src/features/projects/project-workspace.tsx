@@ -1,3 +1,4 @@
+import { RoomPlanThumbnail } from '@/components/room-plan-thumbnail';
 import { ProjectTransferControls } from '@/features/transfer/project-transfer-controls';
 import { Link } from 'react-router-dom';
 import { assertPlan } from '@/lib/floor-plan';
@@ -600,22 +601,10 @@ export function ProjectWorkspace() {
               {selected.rooms.map((room) => (
                 <article className="saved-room" key={room.id}>
                   <div className="saved-room-plan">
-                    <svg
-                      viewBox={`0 0 ${room.widthM + 0.2} ${room.lengthM + 0.2}`}
-                      role="img"
-                      aria-label={`${room.name} rectangular floor plan`}
-                    >
-                      <rect
-                        x="0.1"
-                        y="0.1"
-                        width={room.widthM}
-                        height={room.lengthM}
-                        fill="#e6dfcf"
-                        stroke="#a6b496"
-                        strokeWidth="4"
-                        vectorEffect="non-scaling-stroke"
-                      />
-                    </svg>
+                    <RoomPlanThumbnail
+                      room={room}
+                      label={`${room.name} rectangular floor plan`}
+                    />
                   </div>
                   <div className="saved-room-heading">
                     <h3>{room.name}</h3>

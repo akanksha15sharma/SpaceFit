@@ -26,7 +26,9 @@ export function Layout() {
     toggle.current?.focus();
   }
   return (
-    <div className="app-layout">
+    <div
+      className={`app-layout ${location.pathname.endsWith('/edit') ? 'is-editor' : ''}`}
+    >
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -37,7 +39,12 @@ export function Layout() {
           if (event.key === 'Escape') closeNavigation();
         }}
       >
-        <NavLink to="/" className="brand" onClick={() => setOpen(false)}>
+        <NavLink
+          to="/"
+          aria-label="SpaceFit home"
+          className="brand"
+          onClick={() => setOpen(false)}
+        >
           <span className="brand-mark">
             <Armchair size={23} />
           </span>
@@ -57,6 +64,8 @@ export function Layout() {
             <NavLink
               key={to}
               to={to}
+              aria-label={label}
+              title={label}
               end={to !== '/projects'}
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
@@ -82,6 +91,7 @@ export function Layout() {
           </div>
           <NavLink
             to="/settings"
+            title="Settings"
             onClick={() => setOpen(false)}
             className="nav-item"
           >

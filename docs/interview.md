@@ -75,3 +75,9 @@ The [3D walkthrough](3d-viewer.md) explains centred X/Z geometry, vertical Y, op
 “The application remains a static, local-data frontend. I pinned the tested Node major, added explicit SPA route rewrites and asset caching, and made canonical metadata depend on the actual production origin. Preview builds stay non-indexable. I replaced stale interface copy with implemented behavior and added regressions for serialization errors, worker cleanup and lazy viewer failures so a failed deployment chunk does not discard the editor draft. Build checks verify the emitted worker code, lazy dependency graph, metadata and deployment assets. I distinguish these checks from a real hosted-browser test and a dependency advisory audit, both of which need a less restricted environment.”
 
 See [deployment and release verification](deployment.md) for setup, response policy, storage-origin migration, CI and outstanding checks.
+
+## Explain the studio redesign
+
+“I treated the new interface as a presentation change rather than a data rewrite. Workspace metrics and preview cards derive from saved records; the landing demo is deterministic and isolated. Canvas framing is separate state: automatic fitting reacts to container and room dimensions, while intentional pan/zoom takes control until Fit room is pressed. Collapsible panels stay mounted so their form drafts and filters survive. The actual Three.js viewer loads on demand, and lightweight shaded SVGs give catalog cards richer previews without creating a WebGL context per card. I preserve existing persistence, commands, history and worker boundaries.”
+
+See [studio interface notes](ui-redesign.md) for implementation, accessibility, tests and browser-verification limits.

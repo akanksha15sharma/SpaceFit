@@ -18,7 +18,7 @@ worldX = (screenX - panX) / scale
 worldY = (screenY - panY) / scale
 ```
 
-A 5 m wall at 60 px/m appears 300 pixels long. Panning only changes the translation; zooming only changes the camera transform. Geometry stays untouched. The editor initially fits the room to its measured container, then offers manual fit, zoom buttons, wheel zoom, and a pan tool. Wheel zoom preserves the world point under the cursor: calculate that point with the old transform, change scale, and solve the new translation so it remains under the same screen position. Scale is bounded between 2 and 1,200 px/m.
+A 5 m wall at 60 px/m appears 300 pixels long. Panning only changes the translation; zooming only changes the camera transform. Geometry stays untouched. The editor automatically fits the room when its measured canvas or room dimensions change. Manual zoom/pan takes control until the user presses Fit room again. Collapsing the furniture/properties panels resizes the canvas without creating document edits. Wheel zoom preserves the world point under the cursor: calculate that point with the old transform, change scale, and solve the new translation so it remains under the same screen position. Scale is bounded between 0.1 and 1,200 px/m so large rooms also fit narrow screens.
 
 Grid snapping rounds pointer coordinates in world metres: `round(value / step) × step`. It supports 5, 10, 25, or 50 cm spacing independently of the project's display unit. Grid lines coarsen to multiples of the snap interval at distant zoom levels to limit drawing work. Numeric inspector inputs deliberately permit precise values that are off the snap grid. Imperial input and labels use the same conversion helpers as the project workspace.
 

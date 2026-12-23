@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/reveal';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -12,6 +13,10 @@ import {
   Leaf,
   Plus,
   Minus,
+  ScanLine,
+  Footprints,
+  Wallet,
+  LockKeyhole,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { RoomPreview } from './room-preview';
@@ -112,18 +117,18 @@ export function Landing() {
               POSSIBILITY.
             </span>
             <h1>
-              Make space
+              Your space.
               <br />
-              for <em>better living.</em>
+              <em>Reimagined.</em>
             </h1>
             <p>
-              See the potential in every corner. Explore thoughtful layouts and
-              find a little more room for the life you love.
+              Turn the room you have into the space you love. Plan in 2D,
+              explore in 3D, and find a layout that feels just right.
             </p>
             <div className="landing-hero-actions">
               <Button asChild>
                 <a href="#preview">
-                  Reimagine your space <ArrowUpRight />
+                  Explore the planner <ArrowUpRight />
                 </a>
               </Button>
               <a className="quiet-link" href="#approach">
@@ -131,8 +136,8 @@ export function Landing() {
               </a>
             </div>
             <div className="hero-small-note">
-              <span className="note-line" /> Thoughtful spaces. No design degree
-              required.
+              <span className="note-line" /> No account. No downloads. Just a
+              little possibility.
             </div>
           </div>
           <div className="landing-hero-photo">
@@ -145,19 +150,30 @@ export function Landing() {
               fetchPriority="high"
             />
             <span className="photo-corner-label">
-              THE ART OF FEELING AT HOME
+              A NEW PERSPECTIVE ON HOME
             </span>
             <div className="photo-floating-card">
               <span>
                 <Layers3 size={21} />
               </span>
               <div>
-                <strong>A fresh way to see your space.</strong>
-                <p>Less clutter. More you.</p>
+                <strong>Good design starts with a plan.</strong>
+                <p>Real dimensions. Beautiful possibilities.</p>
               </div>
               <MoveUpRight size={20} />
             </div>
-            <span className="hero-photo-number">01 — THE CONSIDERED HOME</span>
+            <span className="hero-photo-number">
+              01 / WARM, CONSIDERED LIVING
+            </span>
+            <a className="hero-preview-link" href="#preview">
+              <span>
+                <Layers3 size={18} />
+                SEE IT BEFORE YOU MOVE IT
+              </span>
+              <strong>
+                Try an interactive room <ArrowUpRight size={18} />
+              </strong>
+            </a>
           </div>
           <div className="hero-vertical-label">
             DESIGNED AROUND YOUR EVERYDAY
@@ -226,47 +242,142 @@ export function Landing() {
             ))}
           </div>
         </section>
-        <RoomPreview />
-        <section
-          id="inspiration"
-          className="landing-inspiration landing-container"
-        >
+        <Reveal className="landing-container bento-intro">
           <div className="landing-section-intro">
             <div>
-              <span className="landing-eyebrow">THE INSPIRATION EDIT</span>
+              <span className="landing-eyebrow">
+                LESS GUESSWORK. MORE GOOD LIVING.
+              </span>
               <h2>
-                Imagine the everyday,
+                Thoughtful tools.
                 <br />
-                <em>a little differently.</em>
+                <em>Beautifully connected.</em>
               </h2>
             </div>
-            <Link to="/library" className="quiet-link">
-              Visit the design library <ArrowUpRight size={17} />
-            </Link>
+            <p>
+              From the first measurement to the final finishing touch, give
+              every decision a little more clarity.
+            </p>
           </div>
-          <div className="landing-inspiration-grid">
-            {inspiration.map((item) => (
-              <Link to="/library" className="inspiration-tile" key={item.title}>
-                <div>
-                  <img
-                    loading="lazy"
-                    decoding="async"
-                    width={900}
-                    height={700}
-                    referrerPolicy="no-referrer"
-                    src={`https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=900&q=85`}
-                    alt={item.description}
-                  />
-                  <span className="tile-arrow">
-                    <ArrowUpRight size={22} />
-                  </span>
-                </div>
-                <span>{item.category}</span>
-                <h3>{item.title}</h3>
+          <div className="feature-bento">
+            <article className="bento-feature bento-feature-main">
+              <span className="bento-icon">
+                <ScanLine />
+              </span>
+              <h3>
+                Every corner,
+                <br />
+                considered.
+              </h3>
+              <p>
+                Draw a measured plan, place furniture and explore the same room
+                in three dimensions.
+              </p>
+              <a href="#preview">
+                Meet your next layout <ArrowUpRight size={17} />
+              </a>
+              <div className="bento-plan" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+                <span />
+              </div>
+            </article>
+            <article className="bento-feature">
+              <span className="bento-icon">
+                <Footprints />
+              </span>
+              <h3>Room to move.</h3>
+              <p>
+                See clear walking routes, catch tight corners and let your room
+                breathe.
+              </p>
+              <div className="bento-path" aria-hidden="true">
+                <span />
+                <i />
+                <span />
+              </div>
+            </article>
+            <article className="bento-feature bento-feature-dark">
+              <span className="bento-icon">
+                <Wallet />
+              </span>
+              <h3>A little more clarity.</h3>
+              <p>
+                Bring your furniture, budget and space insights together in one
+                considered plan.
+              </p>
+              <Link to="/projects">
+                Create your first space <ArrowUpRight size={17} />
               </Link>
-            ))}
+            </article>
+            <article className="bento-feature bento-feature-wide">
+              <span className="bento-icon">
+                <LockKeyhole />
+              </span>
+              <div>
+                <h3>Your ideas stay yours.</h3>
+                <p>
+                  Save projects in your browser. Export a portable backup
+                  whenever you need one.
+                </p>
+              </div>
+              <span className="bento-local">
+                <span className="online-dot" />
+                LOCAL BY DESIGN
+              </span>
+            </article>
           </div>
-        </section>
+        </Reveal>
+        <Reveal>
+          <RoomPreview />
+        </Reveal>
+        <Reveal>
+          <section
+            id="inspiration"
+            className="landing-inspiration landing-container"
+          >
+            <div className="landing-section-intro">
+              <div>
+                <span className="landing-eyebrow">THE INSPIRATION EDIT</span>
+                <h2>
+                  Imagine the everyday,
+                  <br />
+                  <em>a little differently.</em>
+                </h2>
+              </div>
+              <Link to="/library" className="quiet-link">
+                Visit the design library <ArrowUpRight size={17} />
+              </Link>
+            </div>
+            <div className="landing-inspiration-grid">
+              {inspiration.map((item) => (
+                <Link
+                  to="/library"
+                  className="inspiration-tile"
+                  key={item.title}
+                >
+                  <div>
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      width={900}
+                      height={700}
+                      referrerPolicy="no-referrer"
+                      src={`https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=900&q=85`}
+                      alt={item.description}
+                    />
+                    <span className="tile-arrow">
+                      <ArrowUpRight size={22} />
+                    </span>
+                  </div>
+                  <span>{item.category}</span>
+                  <h3>{item.title}</h3>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </Reveal>
         <section className="landing-faq landing-container">
           <div>
             <span className="landing-eyebrow">A FEW THINGS TO KNOW</span>

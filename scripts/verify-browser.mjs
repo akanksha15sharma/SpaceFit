@@ -319,7 +319,7 @@ try {
     checks.push(`${format} download`);
   }
   await screenshot('desktop-editor.png');
-  await button('3D');
+  await button('3D room');
   await waitFor(
     `!![...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='3D snapshot PNG'&&!e.disabled)`,
     'WebGL viewer readiness',
@@ -332,7 +332,7 @@ try {
   await download(() => button('3D snapshot PDF'), '3d-snapshot.pdf');
   await screenshot('desktop-3d.png');
   checks.push('WebGL room and 3D PNG/PDF snapshots');
-  await button('2D');
+  await button('2D plan');
   await cdp('Emulation.setDeviceMetricsOverride', {
     width: 390,
     height: 844,

@@ -34,7 +34,7 @@ The preview command serves the `dist` directory produced by the build.
 - Exports: 2D PNG/PDF, 3D PNG/PDF snapshots, itemized budget PDF/JSON and complete project JSON.
 - Import: size-limited, versioned JSON validation and review before saving an independent project.
 
-The landing page includes an explicitly illustrative interactive preview. The design library browses the actual editor catalog. No AI service, account system, backend or cloud synchronization is included.
+The landing page includes an illustrative concept preview and an optional live 3D room demo, loaded on demand. The design library browses the actual editor catalog. No AI service, account system, backend or cloud synchronization is included.
 
 ## Architecture
 
@@ -52,6 +52,7 @@ src/
     landing/           Public landing page and illustrative preview
     workspace/         Overview and local display preferences
     settings/          Preference controls
+  styles/              Shared studio presentation and responsive layouts
   lib/                 Geometry, collision, A*, optimizer, scoring and export rules
   test/                DOM and IndexedDB test setup
 scripts/               Metadata build plugin and verification scripts
@@ -99,6 +100,7 @@ Chrome workflow verification remains blocked here by socket permissions, and the
 ## Technical documentation
 
 - [Architecture and interview walkthrough](docs/interview.md)
+- [Studio interface, framing and data-preservation notes](docs/ui-redesign.md)
 - [Project data model](docs/project-workspace.md)
 - [2D coordinates and editing](docs/floor-plan-editor.md)
 - [Furniture](docs/furniture-system.md), [collision geometry](docs/collision-engine.md) and [walking algorithms](docs/walking-analysis.md)

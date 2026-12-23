@@ -1,6 +1,10 @@
-import { useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
+import { ViewerLoadBoundary } from '@/features/viewer/viewer-load-boundary';
+import type { SceneEntity } from '@/lib/scene-model';
+import { createPreviewRoom } from './demo-room';
 import { RotateCcw, MoveRight, Armchair, Ruler } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+const LiveRoomViewer = lazy(() => import('@/features/viewer/room-viewer-3d'));
 const rooms = {
   living: {
     label: 'Living room',
@@ -27,6 +31,12 @@ export function RoomPreview() {
   const [layout, setLayout] = useState<'open' | 'cozy'>('open');
   const [rotated, setRotated] = useState(false);
   const current = rooms[room];
+  const [live3D, setLive3D] = useState(false);
+  const [selection, setSelection] = useState<SceneEntity | null>(null);
+  const demoRoom = useMemo(
+    () => createPreviewRoom(room, layout, rotated),
+    [room, layout, rotated],
+  );
   return (
     <section
       id="preview"
@@ -99,52 +109,98 @@ export function RoomPreview() {
             recommendations.
           </p>
         </div>
-        <div className="planner-canvas">
-          <div className="canvas-toolbar">
-            <span>
-              <Ruler size={15} />
-              {current.dimensions}
-            </span>
-            <span>
-              TOP VIEW <span className="canvas-dot" />
-            </span>
-          </div>
+        <div
+          className={`planner-canvas ${live3D ? 'live-preview' : 'concept-preview'}`}
+        >
           <div
-            className={`floor-plan ${room} ${layout} ${rotated ? 'rotated' : ''}`}
-            role="img"
-            aria-label={`${current.label}, ${layout === 'open' ? 'open and airy' : 'cozy and connected'} layout, ${current.furniture.toLowerCase()} ${rotated ? 'rotated' : 'in original position'}`}
+            className="preview-view-switch"
+            role="group"
+            aria-label="Preview view"
           >
-            <span className="plan-window" />
-            <span className="plan-rug" />
-            <span className="plan-main">
-              <span />
-              {current.furniture}
-            </span>
-            <span className="plan-table" />
-            <span className="plan-chair" />
-            <span className="plan-plant">✳</span>
-            <span className="plan-door" />
-            <span className="dimension-horizontal">
-              {current.dimensions.split(' × ')[0]} m
-            </span>
-          </div>
-          <div className="canvas-bottom">
-            <div aria-live="polite">
-              <strong>{current.label}</strong>
-              <span>
-                {current.area} ·{' '}
-                {layout === 'open' ? 'Open & airy' : 'Cozy & connected'}
-              </span>
-            </div>
             <Button
-              variant="outline"
               size="sm"
-              onClick={() => setRotated((value) => !value)}
+              variant={live3D ? 'outline' : 'default'}
+              aria-pressed={!live3D}
+              onClick={() => setLive3D(false)}
             >
-              <RotateCcw />
-              Rotate {current.furniture.toLowerCase()}
+              Layout preview
+            </Button>
+            <Button
+              size="sm"
+              variant={live3D ? 'default' : 'outline'}
+              aria-pressed={live3D}
+              onClick={() => setLive3D(true)}
+            >
+              Explore 3D
             </Button>
           </div>
+          {live3D ? (
+            <ViewerLoadBoundary onBack={() => setLive3D(false)}>
+              <Suspense
+                fallback={
+                  <div className="preview-loading" role="status">
+                    Preparing your 3D room…
+                  </div>
+                }
+              >
+                <LiveRoomViewer
+                  room={demoRoom}
+                  unit="m"
+                  selection={selection}
+                  onSelect={setSelection}
+                  onBack={() => setLive3D(false)}
+                />
+              </Suspense>
+            </ViewerLoadBoundary>
+          ) : (
+            <>
+              <div className="canvas-toolbar">
+                <span>
+                  <Ruler size={15} />
+                  {current.dimensions}
+                </span>
+                <span>
+                  CONCEPT VIEW <span className="canvas-dot" />
+                </span>
+              </div>
+              <div
+                className={`floor-plan ${room} ${layout} ${rotated ? 'rotated' : ''}`}
+                role="img"
+                aria-label={`${current.label}, ${layout === 'open' ? 'open and airy' : 'cozy and connected'} layout, ${current.furniture.toLowerCase()} ${rotated ? 'rotated' : 'in original position'}`}
+              >
+                <span className="plan-window" />
+                <span className="plan-rug" />
+                <span className="plan-main">
+                  <span />
+                  {current.furniture}
+                </span>
+                <span className="plan-table" />
+                <span className="plan-chair" />
+                <span className="plan-plant">✳</span>
+                <span className="plan-door" />
+                <span className="dimension-horizontal">
+                  {current.dimensions.split(' × ')[0]} m
+                </span>
+              </div>
+              <div className="canvas-bottom">
+                <div aria-live="polite">
+                  <strong>{current.label}</strong>
+                  <span>
+                    {current.area} ·{' '}
+                    {layout === 'open' ? 'Open & airy' : 'Cozy & connected'}
+                  </span>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setRotated((value) => !value)}
+                >
+                  <RotateCcw />
+                  Rotate {current.furniture.toLowerCase()}
+                </Button>
+              </div>
+            </>
+          )}
         </div>
       </div>
       <div className="preview-footnote">

@@ -51,7 +51,7 @@ describe('coordinate system', () => {
     const next = zoomAt(view, pointer, 100);
     expect(screenToWorld(pointer, next)).toEqual(anchor);
     expect(zoomAt(view, pointer, 1e9).scale).toBe(1200);
-    expect(zoomAt(view, pointer, 0.01).scale).toBe(2);
+    expect(zoomAt(view, pointer, 0.01).scale).toBe(0.1);
   });
   it('fits real dimensions with equal horizontal and vertical scale', () => {
     const view = fitView(room, 800, 500);

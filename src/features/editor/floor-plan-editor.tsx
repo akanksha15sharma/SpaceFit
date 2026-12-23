@@ -1,3 +1,4 @@
+import { useEditorViewport } from './use-editor-viewport';
 import { ViewerLoadBoundary } from '@/features/viewer/viewer-load-boundary';
 import { ExportPanel } from '@/features/transfer/export-panel';
 import { AnalyticsDashboard } from '@/features/analytics/analytics-dashboard';
@@ -23,15 +24,7 @@ import {
   type FurnitureItem,
 } from '@/lib/furniture';
 import type { Point } from '@/lib/floor-plan';
-import {
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link, useBlocker, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -51,6 +44,7 @@ import {
   Crosshair,
   Box,
   PanelsTopLeft,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useProjectStore, revise } from '@/features/projects/project-store';
@@ -64,7 +58,6 @@ import {
   distance,
   editPlan,
   emptyPlan,
-  fitView,
   getWalls,
   redo,
   undo,
@@ -91,8 +84,6 @@ function EditorSession({ project, room }: { project: Project; room: Room }) {
   });
   const [base, setBase] = useState(project);
   const [savedRoom, setSavedRoom] = useState(room);
-  const [view, setView] = useState(() => fitView(room, 800, 540));
-  const [size, setSize] = useState({ width: 800, height: 540 });
   const [selection, setSelection] = useState<Selection>(null);
   const [tool, setTool] = useState<Tool>('select');
   const [viewMode, setViewMode] = useState<'2d' | '3d'>('2d');
@@ -101,6 +92,7 @@ function EditorSession({ project, room }: { project: Project; room: Room }) {
   const [error, setError] = useState<string | null>(null);
   const [saveMessage, setSaveMessage] = useState('');
   const [catalogOpen, setCatalogOpen] = useState(true);
+  const [inspectorOpen, setInspectorOpen] = useState(true);
   const save = useProjectStore((s) => s.save);
   const busy = useProjectStore((s) => s.busy);
   const storageError = useProjectStore((s) => s.error);
@@ -116,6 +108,8 @@ function EditorSession({ project, room }: { project: Project; room: Room }) {
   const [showHeatmap, setShowHeatmap] = useState(true);
   const [showPath, setShowPath] = useState(true);
   const draft = history.present;
+  const { view, size, autoFit, setAutoFit, setView, onSize } =
+    useEditorViewport(draft);
   const walking = useWalkingAnalysis(
     draft,
     walkingOptions,
@@ -150,18 +144,6 @@ function EditorSession({ project, room }: { project: Project; room: Room }) {
     window.addEventListener('beforeunload', handler);
     return () => window.removeEventListener('beforeunload', handler);
   }, [dirty, busy]);
-  const initialDimensions = useRef({
-    widthM: room.widthM,
-    lengthM: room.lengthM,
-  });
-  const measured = useRef(false);
-  const onSize = useCallback((next: { width: number; height: number }) => {
-    setSize(next);
-    if (!measured.current) {
-      setView(fitView(initialDimensions.current, next.width, next.height));
-      measured.current = true;
-    }
-  }, []);
   function apply(command: EditCommand) {
     if (busy) return false;
     preview(null);
@@ -324,6 +306,7 @@ function EditorSession({ project, room }: { project: Project; room: Room }) {
                 type="button"
                 key={id}
                 aria-pressed={tool === id}
+                title={label}
                 disabled={busy || viewMode === '3d'}
                 onClick={() => setTool(id)}
               >
@@ -376,6 +359,16 @@ function EditorSession({ project, room }: { project: Project; room: Room }) {
             <Button
               variant="ghost"
               size="sm"
+              aria-expanded={inspectorOpen}
+              aria-controls="room-properties"
+              onClick={() => setInspectorOpen(!inspectorOpen)}
+            >
+              <SlidersHorizontal />
+              Properties
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
               aria-pressed={walkingEnabled}
               onClick={() => setWalkingEnabled(!walkingEnabled)}
             >
@@ -412,16 +405,21 @@ function EditorSession({ project, room }: { project: Project; room: Room }) {
             </Button>
           </div>
         </div>
-        {catalogOpen && (
-          <div id="furniture-library">
+        <div
+          className={`editor-body ${catalogOpen ? 'has-catalog' : ''} ${inspectorOpen ? 'has-inspector' : ''}`}
+        >
+          <aside
+            id="furniture-library"
+            className="editor-library"
+            hidden={!catalogOpen}
+            aria-label="Furniture panel"
+          >
             <FurnitureCatalog
               unit={base.unit}
               disabled={busy}
               onAdd={addFurniture}
             />
-          </div>
-        )}
-        <div className="editor-body">
+          </aside>
           <div className="editor-drawing">
             {viewMode === '3d' ? (
               <ViewerLoadBoundary onBack={() => setViewMode('2d')}>
@@ -496,7 +494,9 @@ function EditorSession({ project, room }: { project: Project; room: Room }) {
                     >
                       <ZoomOut />
                     </Button>
-                    <span>{Math.round(view.scale)} px/m</span>
+                    <span>
+                      {Number(view.scale.toFixed(view.scale < 10 ? 1 : 0))} px/m
+                    </span>
                     <Button
                       variant="ghost"
                       size="icon"
@@ -509,9 +509,8 @@ function EditorSession({ project, room }: { project: Project; room: Room }) {
                       variant="ghost"
                       size="icon"
                       aria-label="Fit room"
-                      onClick={() =>
-                        setView(fitView(draft, size.width, size.height))
-                      }
+                      aria-pressed={autoFit}
+                      onClick={() => setAutoFit(true)}
                     >
                       <Maximize />
                     </Button>
@@ -570,6 +569,8 @@ function EditorSession({ project, room }: { project: Project; room: Room }) {
             )}
           </div>
           <aside
+            id="room-properties"
+            hidden={!inspectorOpen}
             className="editor-inspector"
             aria-label="Floor plan properties"
           >
@@ -720,6 +721,16 @@ function EditorSession({ project, room }: { project: Project; room: Room }) {
           </aside>
         </div>
       </section>
+      <div className="studio-insights-heading">
+        <div>
+          <span className="eyebrow">A LITTLE MORE CLARITY</span>
+          <h2>Space intelligence</h2>
+        </div>
+        <p>
+          Every insight updates with your room. Explore the details, then make
+          your next move.
+        </p>
+      </div>
       <AnalyticsDashboard
         room={draft}
         savedRoom={savedRoom}

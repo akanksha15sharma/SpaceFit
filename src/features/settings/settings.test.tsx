@@ -1,3 +1,4 @@
+import { MemoryRouter } from 'react-router-dom';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -10,7 +11,11 @@ describe('workspace preferences', () => {
   });
   it('updates the setting and restores it from browser storage', async () => {
     const user = userEvent.setup();
-    render(<Settings />);
+    render(
+      <MemoryRouter>
+        <Settings />
+      </MemoryRouter>,
+    );
     const checkbox = screen.getByRole('checkbox', {
       name: 'Compact furniture cards',
     });
@@ -27,14 +32,22 @@ describe('workspace preferences', () => {
   });
   it('persists a user preference independently of component mounting', async () => {
     const user = userEvent.setup();
-    const { unmount } = render(<Settings />);
+    const { unmount } = render(
+      <MemoryRouter>
+        <Settings />
+      </MemoryRouter>,
+    );
     await user.click(screen.getByRole('checkbox'));
     unmount();
     expect(
       JSON.parse(localStorage.getItem('spacefit-preferences') ?? '{}').state
         .compactCards,
     ).toBe(true);
-    render(<Settings />);
+    render(
+      <MemoryRouter>
+        <Settings />
+      </MemoryRouter>,
+    );
     expect(screen.getByRole('checkbox')).toBeChecked();
   });
 });

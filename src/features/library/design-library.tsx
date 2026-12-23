@@ -84,6 +84,16 @@ export function DesignLibrary() {
                 {formatLength(entry.depthM, unit)} deep
               </p>
               <p>{formatLength(entry.heightM, unit)} high</p>
+              <details className="library-details">
+                <summary>Planning details</summary>
+                <p>
+                  Place this piece from the Furniture panel in a saved room.
+                  Adjust its dimensions, finish and rotation to suit your space.
+                </p>
+                <Link to="/projects">
+                  Choose a room <ArrowUpRight size={13} />
+                </Link>
+              </details>
             </article>
           ))}
         </div>
