@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.env*
+!.env.example
+*.local
+*.tsbuildinfo
+.vercel/
+.agents/
+.codex/
+.aws/
+*.log
+playwright-report/
+test-results/
+.DS_Store

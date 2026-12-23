@@ -1,0 +1,91 @@
+.analytics-badge {
+  padding: 0.5rem 0.8rem;
+  border-radius: 99px;
+  background: #edf1e6;
+  color: #425735;
+  font-size: 0.8rem;
+}
+.analytics-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 1.5rem 0;
+}
+.analytics-columns article {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+.budget-money-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem;
+}
+.budget-money-form label {
+  display: grid;
+  flex: 1;
+  gap: 0.35rem;
+  min-width: 8rem;
+}
+.budget-money-form input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  background: var(--background);
+}
+.budget-items {
+  max-height: 24rem;
+  overflow: auto;
+  display: grid;
+  gap: 1rem;
+  padding: 0.25rem;
+}
+.expense-category {
+  margin: 1rem 0;
+}
+.expense-category > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.analytics-dashboard progress {
+  width: 100%;
+  height: 0.7rem;
+  accent-color: #66804f;
+}
+.budget-limit {
+  max-width: 32rem;
+  margin: 1rem 0;
+}
+.analytics-table {
+  overflow-x: auto;
+}
+.analytics-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.analytics-table th,
+.analytics-table td {
+  text-align: left;
+  padding: 0.8rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.analytics-table caption {
+  text-align: left;
+  padding: 0.6rem;
+  color: var(--muted-foreground);
+}
+@media (max-width: 760px) {
+  .analytics-columns {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .analytics-badge {
+    display: none;
+  }
+}

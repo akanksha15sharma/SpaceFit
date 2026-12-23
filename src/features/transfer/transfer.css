@@ -1,0 +1,91 @@
+.transfer-panel {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  margin: 1rem 0;
+  overflow: hidden;
+}
+.transfer-panel > summary {
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--primary);
+}
+.transfer-content {
+  padding: 1.25rem;
+  display: grid;
+  gap: 1rem;
+  animation: panel-appear 180ms ease-out;
+}
+.transfer-content h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+.transfer-content p {
+  max-width: 75ch;
+  line-height: 1.65;
+  color: #526451;
+  overflow-wrap: anywhere;
+}
+.transfer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+.transfer-actions label {
+  display: grid;
+  gap: 0.4rem;
+  flex: 1;
+  max-width: 28rem;
+  min-width: 0;
+}
+.transfer-actions select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem;
+  background: white;
+  font: inherit;
+}
+.workspace-transfer input[type='file'] {
+  max-width: 100%;
+  font: inherit;
+  padding: 0.5rem 0;
+}
+.import-preview {
+  background: #f0f4eb;
+  padding: 1rem;
+  border-radius: 10px;
+  display: grid;
+  gap: 0.8rem;
+}
+.transfer-content [role='alert'] {
+  color: #953e2c;
+}
+@keyframes panel-appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 600px) {
+  .transfer-content {
+    padding: 1rem;
+  }
+  .transfer-actions {
+    align-items: stretch;
+  }
+  .transfer-actions label,
+  .transfer-actions > input {
+    flex-basis: 100%;
+  }
+  .transfer-actions button {
+    min-height: 44px;
+    white-space: normal;
+  }
+}
